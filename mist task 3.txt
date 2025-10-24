@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotes & Wisdom Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4A148C',
+            secondary: '#880E4F'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-serif bg-gray-100 text-gray-800 transition-colors duration-500" id="body">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-purple-900 to-pink-900 text-white text-center p-6 relative">
+    <h1 class="text-4xl font-bold">Quotes & Wisdom Hub</h1>
+    <p class="text-lg mt-2">Timeless words to inspire and reflect</p>
+
+    <!-- Dark Mode Toggle -->
+    <button id="toggleTheme" class="absolute top-4 right-4 bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded-md text-sm transition">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-gray-900 p-3 sticky top-0 z-50">
+    <ul class="flex justify-center space-x-8">
+      <li><a href="#philosophy" class="text-white font-semibold hover:underline">Philosophy</a></li>
+      <li><a href="#life" class="text-white font-semibold hover:underline">Life</a></li>
+      <li><a href="#success" class="text-white font-semibold hover:underline">Success</a></li>
+      <li><a href="#fun" class="text-white font-semibold hover:underline">Fun Facts</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main -->
+  <main class="p-6 space-y-6">
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="bg-white shadow-md rounded-lg p-6 max-w-3xl mx-auto opacity-0 translate-y-6 transition-all duration-700 reveal">
+      <h2 class="text-2xl font-bold text-primary">Philosophy</h2>
+      <blockquote id="philoQuote" class="italic bg-gray-100 p-4 border-l-4 border-secondary my-4 text-lg transition-opacity duration-700">
+        “The unexamined life is not worth living.” – Socrates
+      </blockquote>
+      <div class="flex justify-between items-center">
+        <aside class="bg-gray-200 p-3 mt-3 border-l-4 border-primary text-sm">
+          Did you know? Socrates never wrote his teachings; his student Plato recorded them.
+        </aside>
+        <button id="nextPhilo" class="ml-4 bg-primary text-white px-3 py-1 rounded-md hover:bg-secondary transition">
+          Next
+        </button>
+      </div>
+    </section>
+
+    <!-- Life Section -->
+    <section id="life" class="bg-white shadow-md rounded-lg p-6 max-w-3xl mx-auto opacity-0 translate-y-6 transition-all duration-700 reveal">
+      <h2 class="text-2xl font-bold text-primary">Life</h2>
+      <blockquote class="italic bg-gray-100 p-4 border-l-4 border-secondary my-4">
+        “In the middle of every difficulty lies opportunity.” – Albert Einstein
+      </blockquote>
+      <details class="mt-4 bg-gray-50 p-3 rounded-md">
+        <summary class="cursor-pointer font-semibold">Reflection</summary>
+        <p class="mt-2 text-gray-700">Life’s challenges are often what lead us to grow stronger and discover new paths.</p>
+      </details>
+    </section>
+
+    <!-- Success Section -->
+    <section id="success" class="bg-white shadow-md rounded-lg p-6 max-w-3xl mx-auto opacity-0 translate-y-6 transition-all duration-700 reveal">
+      <h2 class="text-2xl font-bold text-primary">Success</h2>
+      <blockquote class="italic bg-gray-100 p-4 border-l-4 border-secondary my-4">
+        “Success is not final, failure is not fatal: It is the courage to continue that counts.” – Winston Churchill
+      </blockquote>
+      <p class="mb-2 font-medium">Measure of persistence:</p>
+      <progress value="70" max="100" class="w-full h-4">70%</progress>
+      <div class="mt-4">
+        <label class="font-medium">Optimism Meter:</label>
+        <meter value="0.8" class="ml-2 w-1/2">80%</meter>
+      </div>
+    </section>
+
+    <!-- Fun Facts Section -->
+    <section id="fun" class="bg-white shadow-md rounded-lg p-6 max-w-3xl mx-auto opacity-0 translate-y-6 transition-all duration-700 reveal">
+      <h2 class="text-2xl font-bold text-primary">Fun Facts</h2>
+      <ul class="list-disc pl-6 mt-3 space-y-2">
+        <li><abbr title="Philosophy" class="cursor-help font-semibold">Philo</abbr> means “love of wisdom” in Greek.</li>
+        <li>Did you know? <mark class="bg-yellow-200">Shakespeare invented over 1,700 words</mark> still used today.</li>
+        <li>The word <em class="italic">success</em> originates from the Latin “successus” meaning “an advance.”</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white text-center p-4 mt-8">
+    <p>&copy; <span id="year"></span> Quotes & Wisdom Hub | Tailwind + JS Edition</p>
+  </footer>
+
+  <!-- JavaScript Enhancements -->
+  <script>
+    // 🌗 Dark / Light Mode Toggle
+    const toggle = document.getElementById("toggleTheme");
+    const body = document.getElementById("body");
+    let darkMode = false;
+
+    toggle.addEventListener("click", () => {
+      darkMode = !darkMode;
+      body.classList.toggle("bg-gray-900");
+      body.classList.toggle("text-gray-100");
+      toggle.textContent = darkMode ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    // 📜 Auto and Manual Quote Rotation
+    const quotes = [
+      "“The unexamined life is not worth living.” – Socrates",
+      "“He who knows others is wise; he who knows himself is enlightened.” – Lao Tzu",
+      "“Happiness depends upon ourselves.” – Aristotle",
+      "“You have power over your mind — not outside events.” – Marcus Aurelius"
+    ];
+    const philoQuote = document.getElementById("philoQuote");
+    const nextBtn = document.getElementById("nextPhilo");
+    let i = 0;
+
+    function showNextQuote() {
+      philoQuote.style.opacity = 0;
+      setTimeout(() => {
+        i = (i + 1) % quotes.length;
+        philoQuote.textContent = quotes[i];
+        philoQuote.style.opacity = 1;
+      }, 400);
+    }
+
+    nextBtn.addEventListener("click", showNextQuote);
+    setInterval(showNextQuote, 8000); // Auto every 8s
+
+    // 🎞️ Scroll Reveal Animations
+    const reveals = document.querySelectorAll(".reveal");
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      reveals.forEach((el) => {
+        const boxTop = el.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          el.classList.add("opacity-100", "translate-y-0");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // 📅 Dynamic Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
